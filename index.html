@@ -2180,7 +2180,7 @@ async function saveB2B(){
 function applyDraft(){
   if(!CUR) return;
   const s = formSettings(), base = settingsFor({...CUR, key:"__none__"}), own = {};
-  Object.keys(s).forEach(k => { if(s[k] != null && s[k] !== base[k]) own[k] = s[k]; });
+  Object.keys(s).forEach(k => { let v = s[k]; if(v == null && k !== FIELDS[0] && base[k] != null && base[k] !== 0) v = 0; if(v != null && v !== base[k]) own[k] = v; }); /* HoL fix: an empty box saves 0 for this candle, not the global rate. Empty weight still uses the catalogue weight. */
   if(Object.keys(own).length) COST.products[CUR.key] = own; else delete COST.products[CUR.key];
 }
 let costSaveTimer = null;
